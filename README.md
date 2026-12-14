@@ -63,5 +63,6 @@ its orgs among its assets. To add an org: add a block (or an org to an existing 
 the adapter picks it up on restart. The `FintAdapter` operator is scaled to zero, so credentials are not
 created from Kubernetes resources.
 
-Branches: `develop` deploys to beta and `main` to api on push; alpha or a re-deploy is started by hand from
-the CD workflow. Moving from the per-org deployments is a manual psql step, see [scripts/README.md](scripts/README.md).
+Branches: `develop` deploys to beta and `main` deploys to api on push. The CD workflow calls the shared
+`branch-deploy` workflow in fint-core-workflows. No workflow deploys to alpha.
+Moving from the per-org deployments is a manual psql step, see [scripts/README.md](scripts/README.md).
